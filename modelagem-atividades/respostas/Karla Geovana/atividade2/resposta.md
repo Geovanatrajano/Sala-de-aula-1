@@ -44,59 +44,13 @@ Usuário e Bibliotecário.
 
 ## Etapa 2 — Casos de uso
 
-```mermaid
-flowchart LR
-    U["Usuário"]
-    B["Bibliotecário"]
-    subgraph S["Sistema de Biblioteca"]
-        C1(["Consultar livros"])
-        C2(["Realizar empréstimo"])
-        C3(["Devolver exemplar"])
-        C4(["Cadastrar livro"])
-        C5(["Consultar empréstimos em atraso"])
-    end
-    U --- C1
-    U --- C2
-    U --- C3
-    B --- C1
-    B --- C2
-    B --- C3
-    B --- C4
-    B --- C5
-```
+![Diagrama de casos de uso](casos-de-uso.png)
 
 ---
 
 ## Etapa 3 — Diagrama de classes
 
-```mermaid
-classDiagram
-    class Livro {
-        -String titulo
-        -String autor
-        -String isbn
-        +consultarDados() void
-    }
-    class Exemplar {
-        -int codigo
-        -boolean disponivel
-        +emprestar() void
-        +devolver() void
-    }
-    class Usuario {
-        -String nome
-        -String matricula
-        +consultarDados() void
-    }
-    class Emprestimo {
-        -Date dataEmprestimo
-        -Date dataDevolucao
-        +registrar() void
-    }
-    Livro "1" -- "1..*" Exemplar
-    Usuario "1" -- "0..*" Emprestimo
-    Exemplar "1" -- "0..*" Emprestimo
-```
+![Diagrama de classes](diagrama-de-classes.png)
 
 **1. Quais métodos cada classe deve ter?**
 
@@ -125,20 +79,4 @@ Com números nas pontas da linha, como `1`, `0..1`, `1..*` e `0..*`.
 
 ## Etapa 4 — Diagrama de sequência
 
-```mermaid
-sequenceDiagram
-    actor U as Usuário
-    participant S as Sistema
-    participant E as Exemplar
-
-    U->>S: Solicita o empréstimo
-    S->>E: Verifica a disponibilidade
-    E-->>S: Resposta
-    alt Disponível
-        S->>S: Verifica se o usuário está autorizado
-        S->>S: Registra o empréstimo
-        S-->>U: Confirma a operação
-    else Não disponível
-        S-->>U: Informa que o exemplar não está disponível
-    end
-```
+![Diagrama de sequência](diagrama-de-sequencia.png)
